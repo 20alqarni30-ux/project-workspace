@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مساحة عمل المشروع — فحص وتحسين المحلات التجارية</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Cairo', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#f5f3ff',
+              100: '#ede9fe',
+              200: '#ddd6fe',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+              800: '#3730a3',
+              900: '#1e1b4b',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Cairo', 'Inter', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: #f1f5f9;
+      border-radius: 9999px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background-color: #ffffff !important;
+      }
+      .print-shadow-none {
+        box-shadow: none !important;
+        border: 1px solid #e2e8f0 !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-900 antialiased selection:bg-indigo-100 selection:text-indigo-900">
+  <!-- Toast / Message Banner (replaces alert/confirm) -->
+  <div id="toastBanner" class="no-print fixed bottom-5 left-5 right-5 sm:right-auto sm:left-6 z-50 hidden max-w-md rounded-2xl border border-slate-200 bg-slate-900 px-4 py-3 text-white shadow-2xl transition-all duration-200">
+    <div class="flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <span id="toastDot" class="h-2.5 w-2.5 rounded-full bg-emerald-400"></span>
+        <p id="toastMessage" class="text-sm font-medium"></p>
+      </div>
+      <button type="button" onclick="hideToast()" class="rounded-lg px-2 py-1 text-xs text-slate-300 hover:bg-slate-800 hover:text-white">
+        إغلاق
+      </button>
+    </div>
+  </div>
+
+  <!-- Top Navigation Header -->
+  <header class="no-print sticky top-0 z-30 border-b border-slate-200/90 bg-white/95 backdrop-blur-md">
+    <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3.5 sm:px-6 lg:px-8">
+      <div class="flex items-center gap-3">
+        <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-indigo-600 to-violet-700 text-white shadow-md shadow-indigo-200">
+          <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z" />
+          </svg>
+        </div>
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <h1 class="text-base font-extrabold text-slate-900 sm:text-xl">
+              مساحة عمل المشروع — فحص وتحسين المحلات التجارية
+            </h1>
+            <span class="rounded-full bg-indigo-50 px-2.5 py-0.5 text-xs font-bold text-indigo-700 ring-1 ring-inset ring-indigo-200">
+              الرياض • B2B Freemium
+            </span>
+          </div>
+          <p class="text-xs text-slate-500 sm:text-sm">
+            بيئة تنظيمية موحدة للمجلدات، الشركاء، المهام، والعملاء مع حفظ تلقائي فوري
+          </p>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="flex flex-wrap items-center gap-2">
+        <button
+          type="button"
+          onclick="toggleOverviewModal()"
+          class="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-bold text-slate-700 shadow-xs transition hover:bg-slate-50 sm:text-sm"
+        >
+          <svg class="h-4 w-4 text-indigo-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+          </svg>
+          ملخص النموذج وخارطة الطريق
+        </button>
+
+        <button
+          type="button"
+          onclick="copyShareSummary()"
+          class="inline-flex items-center gap-1.5 rounded-xl border border-indigo-200 bg-indigo-50 px-3.5 py-2 text-xs font-bold text-indigo-700 transition hover:bg-indigo-100 sm:text-sm"
+        >
+          <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
+          </svg>
+          نسخ ملخص للمشاركة
+        </button>
+
+        <button
+          type="button"
+          onclick="window.print()"
+          class="inline-flex items-center gap-1.5 rounded-xl bg-slate-900 px-3.5 py-2 text-xs font-bold text-white shadow-xs transition hover:bg-slate-800 sm:text-sm"
+        >
+          <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+          </svg>
+          تصدير / طباعة
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace Container -->
+  <main class="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+    <!-- Quick KPI / Workspace Strip -->
+    <section class="no-print mb-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
+      <div class="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-xs">
+        <p class="text-xs font-semibold text-slate-500">المجلدات التنظيمية</p>
+        <p class="mt-1 text-2xl font-extrabold text-slate-900">8 مجلدات</p>
+        <p class="mt-0.5 text-[11px] text-slate-400">مطابقة لهيكلة المشروع</p>
+      </div>
+      <div class="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-xs">
+        <p class="text-xs font-semibold text-slate-500">الشركاء المؤسسون</p>
+        <p class="mt-1 text-2xl font-extrabold text-indigo-700">3 شركاء</p>
+        <p class="mt-0.5 text-[11px] text-slate-400">عبدالله القرني • موسى الرزقي • ريان الشريم</p>
+      </div>
+      <div class="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-xs">
+        <p class="text-xs font-semibold text-slate-500">إجمالي الملاحظات والبنود</p>
+        <p id="kpiTotalNotes" class="mt-1 text-2xl font-extrabold text-emerald-700">0</p>
+        <p class="mt-0.5 text-[11px] text-slate-400">موزعة على المجلدات والشركاء</p>
+      </div>
+      <div class="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-xs">
+        <p class="text-xs font-semibold text-slate-500">المهام المكتملة</p>
+        <p id="kpiTasksSummary" class="mt-1 text-2xl font-extrabold text-amber-600">0/0</p>
+        <p class="mt-0.5 text-[11px] text-slate-400">متابعة التنفيذ الميداني والتشغيلي</p>
+      </div>
+    </section>
+
+    <!-- Freemium & Audit Model Compact Roadmap Bar -->
+    <section class="no-print mb-6 rounded-2xl border border-indigo-100 bg-gradient-to-l from-indigo-50/80 via-white to-violet-50/70 p-4 shadow-xs sm:p-5">
+      <div class="flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="inline-flex h-6 w-6 items-center justify-center rounded-lg bg-indigo-600 text-xs font-bold text-white">⚡</span>
+            <h2 class="text-sm font-extrabold text-slate-900 sm:text-base">
+              نموذج التدقيق التجاري والـ Freemium في الرياض
+            </h2>
+          </div>
+          <p class="mt-1 text-xs leading-relaxed text-slate-600 sm:text-sm">
+            تشخيص عملي يكشف تسرب المبيعات والهدر المالي بالريال عبر تقرير PDF مبدئي يبني الثقة قبل الترقية إلى باقات الحلول والمتابعة.
+          </p>
+        </div>
+        <div class="grid grid-cols-1 gap-2 sm:grid-cols-3 lg:shrink-0">
+          <div class="rounded-xl border border-emerald-200/80 bg-white/90 px-3 py-2">
+            <span class="block text-[11px] font-bold text-emerald-700">١. التقرير المجاني (PDF)</span>
+            <span class="text-xs text-slate-600">رصد ٣–٥ نقاط مؤثرة وأثرها المالي</span>
+          </div>
+          <div class="rounded-xl border border-indigo-200/80 bg-white/90 px-3 py-2">
+            <span class="block text-[11px] font-bold text-indigo-700">٢. باقة الحلول والتطبيق</span>
+            <span class="text-xs text-slate-600">خطة معالجة عملية وإشراف على التنفيذ</span>
+          </div>
+          <div class="rounded-xl border border-amber-200/80 bg-white/90 px-3 py-2">
+            <span class="block text-[11px] font-bold text-amber-700">٣. المتابعة والتحسين</span>
+            <span class="text-xs text-slate-600">قياس الأثر وتطوير مستمر للمبيعات</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Two-Column Workspace Layout -->
+    <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
+      <!-- Right/Start Sidebar: 8 Exact Folders -->
+      <aside class="no-print lg:col-span-4 xl:col-span-4">
+        <div class="rounded-2xl border border-slate-200/90 bg-white p-4 shadow-xs sm:p-5">
+          <div class="mb-3 flex items-center justify-between">
+            <h2 class="text-sm font-extrabold text-slate-900 sm:text-base">مجلدات المشروع (٨)</h2>
+            <span class="text-xs font-medium text-slate-400">اختر مجلداً للعرض</span>
+          </div>
+
+          <div id="folderList" class="space-y-2">
+            <!-- Populated dynamically by JS -->
+          </div>
+
+          <!-- Reset Demo Data Option -->
+          <div class="mt-5 border-t border-slate-100 pt-4">
+            <button
+              type="button"
+              onclick="resetWorkspaceData()"
+              class="w-full rounded-xl border border-rose-200 bg-rose-50/70 px-3 py-2 text-xs font-bold text-rose-700 transition hover:bg-rose-100"
+            >
+              استعادة البيانات الافتراضية للمساحة
+            </button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main Active Folder Workspace Panel -->
+      <section class="lg:col-span-8 xl:col-span-8">
+        <div id="activeFolderPanel" class="print-shadow-none rounded-2xl border border-slate-200/90 bg-white p-5 shadow-xs sm:p-6">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Overview & Roadmap Modal -->
+  <div id="overviewModal" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 p-4 backdrop-blur-xs">
+    <div class="custom-scrollbar max-h-[88vh] w-full max-w-3xl overflow-y-auto rounded-3xl border border-slate-200 bg-white p-6 shadow-2xl">
+      <div class="flex items-start justify-between gap-4 border-b border-slate-100 pb-4">
+        <div>
+          <span class="rounded-full bg-indigo-50 px-3 py-1 text-xs font-bold text-indigo-700">دليل سريع للنموذج والمنهجية</span>
+          <h3 class="mt-2 text-xl font-extrabold text-slate-900">ملخص نموذج التدقيق التجاري وخطة الانطلاق</h3>
+        </div>
+        <button
+          type="button"
+          onclick="toggleOverviewModal()"
+          class="rounded-xl border border-slate-200 p-2 text-slate-500 hover:bg-slate-100 hover:text-slate-800"
+          aria-label="إغلاق النافذة"
+        >
+          <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="mt-5 space-y-5 text-sm leading-relaxed text-slate-700">
+        <div class="rounded-2xl bg-slate-50 p-4">
+          <h4 class="font-extrabold text-slate-900">١. الفكرة الجوهرية</h4>
+          <p class="mt-1">
+            تقديم خدمة فحص وتشخيص عملي للمحلات التجارية في الرياض (المقاهي، المطاعم، العطور، العناية الشخصية، الملابس، والخدمات اليومية) لاكتشاف تسرب المبيعات والهدر التشغيلي وتحويلها إلى خطط نمو مالية واضحة دون الحاجة لرأس مال ضخم في البداية.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div class="rounded-2xl border border-emerald-200 bg-emerald-50/50 p-4">
+            <h4 class="font-extrabold text-emerald-900">٢. استراتيجية الـ Freemium</h4>
+            <p class="mt-1 text-xs sm:text-sm">
+              البدء بملف PDF مجاني يوضح ٣ إلى ٥ نقاط مؤثرة وأثرها المالي المحتمل بالريال لبناء الثقة بالبرهان، ثم الانتقال للتاجر نحو باقات الحلول والمتابعة الشهرية.
+            </p>
+          </div>
+          <div class="rounded-2xl border border-indigo-200 bg-indigo-50/50 p-4">
+            <h4 class="font-extrabold text-indigo-900">٣. الاختبار الميداني الأولي</h4>
+            <p class="mt-1 text-xs sm:text-sm">
+              اختبار النموذج على نشاط مركز (مثل المقاهي أو المحلات حديثة الافتتاح) عبر تقارير تجريبية، وقياس الوقت المستغرق ومعدل التحويل قبل التوسع أو الصرف على المنصة.
+            </p>
+          </div>
+        </div>
+
+        <div class="rounded-2xl border border-amber-200 bg-amber-50/50 p-4">
+          <h4 class="font-extrabold text-amber-900">٤. الحوكمة وتكامل الشركاء</h4>
+          <p class="mt-1 text-xs sm:text-sm">
+            تنظيم العمل بين الشركاء (عبدالله القرني، موسى الرزقي، ريان الشريم) عبر مجلدات واضحة للآراء، التعقيب المسبّب، المهام، النسب والحقوق، الاتفاقيات القانونية، ومعايير الفحص والعملاء.
+          </p>
+        </div>
+      </div>
+
+      <div class="mt-6 flex justify-end gap-2 border-t border-slate-100 pt-4">
+        <button
+          type="button"
+          onclick="toggleOverviewModal()"
+          class="rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-bold text-white hover:bg-indigo-700"
+        >
+          العودة إلى مساحة العمل
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * Exact 8 folders matching the workspace structure with distinct badges, colors, and SVG icons.
+     */
+    const FOLDERS = [
+      {
+        id: 'partners-opinions',
+        number: '١',
+        title: 'آراء الشركاء',
+        shortDesc: 'ملفات مستقلة لكل شريك لتدوين رؤيته ومقترحاته',
+        badgeText: 'الشركاء ٣',
+        accentBg: 'bg-indigo-50',
+        accentText: 'text-indigo-700',
+        accentRing: 'ring-indigo-200',
+        activeBorder: 'border-indigo-500 bg-indigo-50/50',
+        iconPath: 'M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z',
+        hasPartnerTabs: true,
+        partners: ['عبدالله القرني', 'موسى الرزقي', 'ريان الشريم']
+      },
+      {
+        id: 'counter-proposals',
+        number: '٢',
+        title: 'آراء الشركاء بمقترحات الغير والتصويب لها',
+        shortDesc: 'ملاحظات وتعقيبات مسبّبة على مقترحات الفريق',
+        badgeText: 'تصويب مسبّب',
+        accentBg: 'bg-violet-50',
+        accentText: 'text-violet-700',
+        accentRing: 'ring-violet-200',
+        activeBorder: 'border-violet-500 bg-violet-50/50',
+        iconPath: 'M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z',
+        hasPartnerTabs: false
+      },
+      {
+        id: 'client-policies',
+        number: '٣',
+        title: 'الاتفاقيات والسياسات مع العملاء',
+        shortDesc: 'العقود، إخلاء المسؤولية، شروط الضمان، والخصوصية',
+        badgeText: 'قانوني وعقود',
+        accentBg: 'bg-emerald-50',
+        accentText: 'text-emerald-700',
+        accentRing: 'ring-emerald-200',
+        activeBorder: 'border-emerald-500 bg-emerald-50/50',
+        iconPath: 'M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z',
+        hasPartnerTabs: false
+      },
+      {
+        id: 'partner-rights',
+        number: '٤',
+        title: 'الحقوق والنسب والاتفاقيات بين الشركاء',
+        shortDesc: 'توزيع الحصص، استحقاق الالتزام، وحوكمة القرارات',
+        badgeText: 'حوكمة ونسب',
+        accentBg: 'bg-amber-50',
+        accentText: 'text-amber-700',
+        accentRing: 'ring-amber-200',
+        activeBorder: 'border-amber-500 bg-amber-50/50',
+        iconPath: 'M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z',
+        hasPartnerTabs: false
+      },
+      {
+        id: 'growth-plan',
+        number: '٥',
+        title: 'الخطة النهائية للمشروع العملية والتقنية وخطة التوسع المستقبلية',
+        shortDesc: 'مراحل الإطلاق، الاختبار التجريبي، التقنية، والتوسع',
+        badgeText: 'خارطة التوسع',
+        accentBg: 'bg-sky-50',
+        accentText: 'text-sky-700',
+        accentRing: 'ring-sky-200',
+        activeBorder: 'border-sky-500 bg-sky-50/50',
+        iconPath: 'M13 7h8m0 0v8m0-8l-8 8-4-4-6 6',
+        hasPartnerTabs: false
+      },
+      {
+        id: 'partner-tasks',
+        number: '٦',
+        title: 'المهام لكل شريك',
+        shortDesc: 'توزيع الأدوار ومتابعة إنجاز المهام الأسبوعية',
+        badgeText: 'متابعة المهام',
+        accentBg: 'bg-rose-50',
+        accentText: 'text-rose-700',
+        accentRing: 'ring-rose-200',
+        activeBorder: 'border-rose-500 bg-rose-50/50',
+        iconPath: 'M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4',
+        hasPartnerTabs: false
+      },
+      {
+        id: 'working-standards',
+        number: '٧',
+        title: 'طريقة العمل والمعايير المعتبرة في العمل',
+        shortDesc: 'معايير رصد الأخطاء، حساب الأثر بالريال، وقالب التقرير',
+        badgeText: 'معايير الجودة',
+        accentBg: 'bg-teal-50',
+        accentText: 'text-teal-700',
+        accentRing: 'ring-teal-200',
+        activeBorder: 'border-teal-500 bg-teal-50/50',
+        iconPath: 'M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z',
+        hasPartnerTabs: false
+      },
+      {
+        id: 'clients-subscribers',
+        number: '٨',
+        title: 'عملائنا والمشتركين لدينا',
+        shortDesc: 'سجل المحلات المستهدفة، التقارير المرسلة، والمشتركين',
+        badgeText: 'العملاء والباقات',
+        accentBg: 'bg-cyan-50',
+        accentText: 'text-cyan-700',
+        accentRing: 'ring-cyan-200',
+        activeBorder: 'border-cyan-500 bg-cyan-50/50',
+        iconPath: 'M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4',
+        hasPartnerTabs: false
+      }
+    ];
+
+    const STORAGE_KEY = 'riyadh_audit_workspace_v1';
+
+    function getDefaultState() {
+      return {
+        activeFolderId: 'partners-opinions',
+        activePartner: 'عبدالله القرني',
+        notes: [
+          {
+            id: 'n-1',
+            folderId: 'partners-opinions',
+            partner: 'عبدالله القرني',
+            title: 'البدء بالتجربة الميدانية عبر تقرير PDF مجاني',
+            body: 'التركيز على اختبار نموذج الفحص المجاني على محلات مختارة في الرياض وإثبات الأثر المالي والتشغيلي قبل التوسع في الأدوات أو الموقع.',
+            tag: 'رؤية تأسيسية',
+            createdAt: 'محدث'
+          },
+          {
+            id: 'n-2',
+            folderId: 'partners-opinions',
+            partner: 'موسى الرزقي',
+            title: 'رؤية موسى الرزقي للمشروع والآلية والباقات',
+            body: 'تقدير الأثر المالي بالريال مع توضيح طريقة الحساب، قياس وقت إعداد التقرير ومعدل التحويل، الاكتفاء بباقتين في البداية (الحلول، والحلول مع متابعة شهرية)، تجربة 10 تقارير مجانية في نشاط مثل المقاهي قبل الصرف على الموقع، وضبط شروط الضمان، ومقترح باقة 300 ريال مع نسبة من الزيادة لثلاثة أشهر، والربط بمشاهير متخصصين بعد التجهيز، واستهداف المحلات الجديدة (فحص أول ستين يوم).',
+            tag: 'مقترحات ومبادرات',
+            createdAt: 'محدث'
+          },
+          {
+            id: 'n-3',
+            folderId: 'partners-opinions',
+            partner: 'ريان الشريم',
+            title: 'ملف آراء ومقترحات ريان الشريم',
+            body: 'بانتظار تدوين الملاحظات والمقترحات الخاصة بريان الشريم ضمن مساحته المستقلة داخل مجلد آراء الشركاء.',
+            tag: 'مساحة الشريك',
+            createdAt: 'جاهز للإضافة'
+          },
+          {
+            id: 'n-4',
+            folderId: 'counter-proposals',
+            partner: 'موسى الرزقي',
+            title: 'تصويب حول عدد الباقات في المرحلة الأولى',
+            body: 'السبب: الاكتفاء بباقتين في البداية يسهّل قرار الشراء على التاجر ويقلل التشتت، مع جعل المتابعة الشهرية محركاً للدخل المتكرر.',
+            tag: 'تعديل مسبّب',
+            createdAt: 'مراجعة مقترح'
+          },
+          {
+            id: 'n-5',
+            folderId: 'client-policies',
+            partner: 'المرجع القانوني',
+            title: 'إخلاء المسؤولية وضوابط الضمان للعملاء',
+            body: 'توضيح أن دورنا استشاري وتحسيني ويعتمد نجاحه على التزام التاجر بالتطبيق، وفي حال وجود ضمان يُقتصر على استرداد المبلغ المدفوع بشروط مكتوبة ومدة محددة دون تعويض خسائر النشاط.',
+            tag: 'سياسة تعاقدية',
+            createdAt: 'معتمد للمراجعة'
+          },
+          {
+            id: 'n-6',
+            folderId: 'partner-rights',
+            partner: 'حوكمة الفريق',
+            title: 'النسب والاتفاقيات وحوكمة القرارات',
+            body: 'توثيق نسب الشركاء، ربط الاستحقاق بالالتزام والعمل الفعلي، وتحديد آلية اتخاذ القرار وتوثيق المحاضر المعتمدة.',
+            tag: 'اتفاقية شركاء',
+            createdAt: 'قيد الصياغة'
+          },
+          {
+            id: 'n-7',
+            folderId: 'growth-plan',
+            partner: 'خطة الإطلاق',
+            title: 'مرحلة الاختبار الميداني والتوسع التدريجي',
+            body: 'البدء بنشاط محدد في الرياض، تنفيذ عينة تقارير مجانية وقياس الزمن والتحويل، ثم بناء الموقع البسيط والتوسع للأنشطة والمدن الأخرى.',
+            tag: 'خارطة طريق',
+            createdAt: 'المرحلة ١'
+          },
+          {
+            id: 'n-8',
+            folderId: 'working-standards',
+            partner: 'معايير الفحص',
+            title: 'معايير رصد الأخطاء وصياغة الحلول',
+            body: 'اعتماد معايير الأثر المالي المباشر، الوضوح والبرهان، تكرار التأثير، سهولة الفهم، وقابلية التطبيق الفوري مع ربط كل ملاحظة بتقدير مالي واضح.',
+            tag: 'جودة التشغيل',
+            createdAt: 'معيار معتمد'
+          },
+          {
+            id: 'n-9',
+            folderId: 'clients-subscribers',
+            partner: 'سجل المتابعة',
+            title: 'تتبع المحلات المرشحة والمشتركين',
+            body: 'تسجيل اسم المحل، النشاط، الحي في الرياض، حالة التقرير المجاني، الباقة المختارة، وموعد المتابعة القادمة لكل عميل.',
+            tag: 'CRM مبسط',
+            createdAt: 'جاهز للرصد'
+          }
+        ],
+        tasks: [
+          {
+            id: 't-1',
+            folderId: 'partner-tasks',
+            title: 'إعداد قالب تقرير PDF مجاني موحد يتضمن حساب الأثر المالي بالريال',
+            assignee: 'عبدالله القرني',
+            status: 'قيد التنفيذ',
+            done: false
+          },
+          {
+            id: 't-2',
+            folderId: 'partner-tasks',
+            title: 'صياغة نموذج موافقة التاجر على الفحص وبنود إخلاء المسؤولية والضمان',
+            assignee: 'موسى الرزقي',
+            status: 'قيد التنفيذ',
+            done: false
+          },
+          {
+            id: 't-3',
+            folderId: 'partner-tasks',
+            title: 'تحديد قائمة أولية من المحلات المستهدفة في الرياض وتوثيق ملاحظاتها',
+            assignee: 'ريان الشريم',
+            status: 'مجدولة',
+            done: false
+          }
+        ]
+      };
+    }
+
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return getDefaultState();
+        const parsed = JSON.parse(raw);
+        if (!parsed.notes || !parsed.tasks || !parsed.activeFolderId) {
+          return getDefaultState();
+        }
+        return parsed;
+      } catch (err) {
+        return getDefaultState();
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (err) {
+        showToast('تعذر الحفظ التلقائي في المتصفح', 'error');
+      }
+    }
+
+    function showToast(message, type = 'success') {
+      const banner = document.getElementById('toastBanner');
+      const msgEl = document.getElementById('toastMessage');
+      const dotEl = document.getElementById('toastDot');
+      msgEl.textContent = message;
+      dotEl.className = `h-2.5 w-2.5 rounded-full ${type === 'error' ? 'bg-rose-400' : 'bg-emerald-400'}`;
+      banner.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        banner.classList.add('hidden');
+      }, 3200);
+    }
+
+    function hideToast() {
+      document.getElementById('toastBanner').classList.add('hidden');
+    }
+
+    function toggleOverviewModal() {
+      const modal = document.getElementById('overviewModal');
+      const isHidden = modal.classList.contains('hidden');
+      if (isHidden) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      } else {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+
+    function selectFolder(folderId) {
+      state.activeFolderId = folderId;
+      saveState();
+      renderAll();
+    }
+
+    function selectPartner(partnerName) {
+      state.activePartner = partnerName;
+      saveState();
+      renderMainPanel();
+    }
+
+    function addNote(event) {
+      event.preventDefault();
+      const titleInput = document.getElementById('noteTitleInput');
+      const bodyInput = document.getElementById('noteBodyInput');
+      const tagInput = document.getElementById('noteTagInput');
+
+      const title = titleInput.value.trim();
+      const body = bodyInput.value.trim();
+      const tag = tagInput.value.trim() || 'ملاحظة';
+
+      if (!title || !body) {
+        showToast('يرجى إدخال عنوان الملاحظة وتفاصيلها', 'error');
+        return;
+      }
+
+      const folder = FOLDERS.find(f => f.id === state.activeFolderId);
+      const partnerLabel = folder && folder.hasPartnerTabs ? state.activePartner : 'فريق المشروع';
+
+      state.notes.unshift({
+        id: 'n-' + Date.now(),
+        folderId: state.activeFolderId,
+        partner: partnerLabel,
+        title,
+        body,
+        tag,
+        createdAt: 'الآن'
+      });
+
+      saveState();
+      titleInput.value = '';
+      bodyInput.value = '';
+      tagInput.value = '';
+      renderAll();
+      showToast('تمت إضافة البند وحفظه في المجلد بنجاح');
+    }
+
+    function deleteNote(noteId) {
+      state.notes = state.notes.filter(n => n.id !== noteId);
+      saveState();
+      renderAll();
+      showToast('تم حذف البند');
+    }
+
+    function addTask(event) {
+      event.preventDefault();
+      const titleInput = document.getElementById('taskTitleInput');
+      const assigneeSelect = document.getElementById('taskAssigneeSelect');
+
+      const title = titleInput.value.trim();
+      const assignee = assigneeSelect.value;
+
+      if (!title) {
+        showToast('يرجى كتابة نص المهمة أولاً', 'error');
+        return;
+      }
+
+      state.tasks.unshift({
+        id: 't-' + Date.now(),
+        folderId: 'partner-tasks',
+        title,
+        assignee,
+        status: 'قيد التنفيذ',
+        done: false
+      });
+
+      saveState();
+      titleInput.value = '';
+      renderAll();
+      showToast('تمت إضافة المهمة للفريق');
+    }
+
+    function toggleTaskDone(taskId) {
+      const task = state.tasks.find(t => t.id === taskId);
+      if (task) {
+        task.done = !task.done;
+        task.status = task.done ? 'مكتملة' : 'قيد التنفيذ';
+        saveState();
+        renderAll();
+      }
+    }
+
+    function deleteTask(taskId) {
+      state.tasks = state.tasks.filter(t => t.id !== taskId);
+      saveState();
+      renderAll();
+      showToast('تم حذف المهمة');
+    }
+
+    function resetWorkspaceData() {
+      state = getDefaultState();
+      saveState();
+      renderAll();
+      showToast('تمت استعادة البيانات الافتراضية للمساحة');
+    }
+
+    function copyShareSummary() {
+      const folder = FOLDERS.find(f => f.id === state.activeFolderId) || FOLDERS[0];
+      const folderNotes = state.notes.filter(n => n.folderId === folder.id);
+      const lines = [
+        `مساحة عمل المشروع — فحص وتحسين المحلات التجارية`,
+        `المجلد النشط: ${folder.number}. ${folder.title}`,
+        `الشركاء: عبدالله القرني، موسى الرزقي، ريان الشريم`,
+        `عدد البنود المسجلة في هذا المجلد: ${folderNotes.length}`,
+        ...folderNotes.map((n, idx) => `${idx + 1}) [${n.partner}] ${n.title}: ${n.body}`)
+      ];
+      const textToCopy = lines.join('\n');
+
+      const textarea = document.createElement('textarea');
+      textarea.value = textToCopy;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast('تم نسخ ملخص المجلد للمشاركة');
+      } catch (err) {
+        showToast('تعذر النسخ التلقائي، يمكنك تحديد النص ونسخه', 'error');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function renderKpis() {
+      document.getElementById('kpiTotalNotes').textContent = state.notes.length;
+      const doneCount = state.tasks.filter(t => t.done).length;
+      document.getElementById('kpiTasksSummary').textContent = `${doneCount}/${state.tasks.length}`;
+    }
+
+    function renderFolderSidebar() {
+      const listEl = document.getElementById('folderList');
+      listEl.innerHTML = FOLDERS.map(folder => {
+        const isActive = folder.id === state.activeFolderId;
+        const count = folder.id === 'partner-tasks'
+          ? state.tasks.length
+          : state.notes.filter(n => n.folderId === folder.id).length;
+
+        return `
+          <button
+            type="button"
+            onclick="selectFolder('${folder.id}')"
+            class="w-full rounded-2xl border p-3 text-right transition-all ${
+              isActive
+                ? `${folder.activeBorder} shadow-xs`
+                : 'border-slate-200/70 bg-white hover:border-slate-300 hover:bg-slate-50'
+            }"
+          >
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex items-start gap-2.5">
+                <div class="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${folder.accentBg} ${folder.accentText} ring-1 ring-inset ${folder.accentRing}">
+                  <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="${folder.iconPath}" />
+                  </svg>
+                </div>
+                <div>
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <span class="text-xs font-extrabold text-slate-400">${folder.number}.</span>
+                    <span class="text-sm font-bold text-slate-900">${escapeHtml(folder.title)}</span>
+                  </div>
+                  <p class="mt-0.5 line-clamp-1 text-xs text-slate-500">${escapeHtml(folder.shortDesc)}</p>
+                </div>
+              </div>
+              <span class="shrink-0 rounded-full ${folder.accentBg} ${folder.accentText} px-2 py-0.5 text-[11px] font-bold">
+                ${count}
+              </span>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderMainPanel() {
+      const folder = FOLDERS.find(f => f.id === state.activeFolderId) || FOLDERS[0];
+      const panelEl = document.getElementById('activeFolderPanel');
+
+      let partnerTabsHtml = '';
+      if (folder.hasPartnerTabs) {
+        partnerTabsHtml = `
+          <div class="no-print mt-5 rounded-2xl border border-slate-200/80 bg-slate-50 p-3">
+            <div class="mb-2 flex items-center justify-between">
+              <span class="text-xs font-bold text-slate-600">ملفات الشركاء الفرعية داخل المجلد:</span>
+              <span class="text-[11px] text-slate-400">اختر شريكاً لعرض أو إضافة آرائه</span>
+            </div>
+            <div class="grid grid-cols-1 gap-2 sm:grid-cols-3">
+              ${folder.partners.map(partner => {
+                const selected = state.activePartner === partner;
+                const partnerNoteCount = state.notes.filter(
+                  n => n.folderId === folder.id && n.partner === partner
+                ).length;
+                return `
+                  <button
+                    type="button"
+                    onclick="selectPartner('${escapeHtml(partner)}')"
+                    class="flex items-center justify-between rounded-xl border px-3.5 py-2.5 text-sm font-bold transition ${
+                      selected
+                        ? 'border-indigo-600 bg-indigo-600 text-white shadow-xs'
+                        : 'border-slate-200 bg-white text-slate-700 hover:border-indigo-300'
+                    }"
+                  >
+                    <span>${escapeHtml(partner)}</span>
+                    <span class="rounded-full px-2 py-0.5 text-xs ${
+                      selected ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-600'
+                    }">${partnerNoteCount}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      const filteredNotes = folder.hasPartnerTabs
+        ? state.notes.filter(n => n.folderId === folder.id && n.partner === state.activePartner)
+        : state.notes.filter(n => n.folderId === folder.id);
+
+      let tasksSectionHtml = '';
+      if (folder.id === 'partner-tasks') {
+        tasksSectionHtml = `
+          <div class="mt-6 rounded-2xl border border-rose-200/80 bg-rose-50/40 p-4 sm:p-5">
+            <h3 class="text-sm font-extrabold text-slate-900 sm:text-base">لوحة مهام الشركاء ومتابعة الإنجاز</h3>
+            <p class="mt-0.5 text-xs text-slate-500">أضف مهمة جديدة واسندها لأحد الشركاء أو حدّث حالة إنجازها</p>
+
+            <form onsubmit="addTask(event)" class="no-print mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-12">
+              <input
+                id="taskTitleInput"
+                type="text"
+                placeholder="اكتب المهمة المطلوبة..."
+                class="rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-indigo-500 focus:outline-none sm:col-span-7"
+              />
+              <select
+                id="taskAssigneeSelect"
+                class="rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm font-semibold text-slate-800 focus:border-indigo-500 focus:outline-none sm:col-span-3"
+              >
+                <option value="عبدالله القرني">عبدالله القرني</option>
+                <option value="موسى الرزقي">موسى الرزقي</option>
+                <option value="ريان الشريم">ريان الشريم</option>
+              </select>
+              <button
+                type="submit"
+                class="rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-bold text-white transition hover:bg-indigo-700 sm:col-span-2"
+              >
+                إضافة مهمة
+              </button>
+            </form>
+
+            <div class="mt-4 space-y-2.5">
+              ${state.tasks.length === 0
+                ? `<p class="rounded-xl border border-dashed border-slate-300 bg-white p-4 text-center text-xs text-slate-500">لا توجد مهام مسجلة حالياً.</p>`
+                : state.tasks.map(task => `
+                  <div class="flex items-center justify-between gap-3 rounded-xl border border-slate-200/90 bg-white p-3.5 shadow-2xs">
+                    <div class="flex items-start gap-3">
+                      <input
+                        type="checkbox"
+                        ${task.done ? 'checked' : ''}
+                        onchange="toggleTaskDone('${task.id}')"
+                        class="mt-1 h-4 w-4 cursor-pointer rounded border-slate-300 text-indigo-600 focus:ring-indigo-500"
+                      />
+                      <div>
+                        <p class="text-sm font-bold ${task.done ? 'line-through text-slate-400' : 'text-slate-900'}">
+                          ${escapeHtml(task.title)}
+                        </p>
+                        <div class="mt-1 flex flex-wrap items-center gap-2 text-xs">
+                          <span class="rounded-md bg-slate-100 px-2 py-0.5 font-semibold text-slate-700">
+                            المسؤول: ${escapeHtml(task.assignee)}
+                          </span>
+                          <span class="rounded-md px-2 py-0.5 font-bold ${
+                            task.done
+                              ? 'bg-emerald-50 text-emerald-700'
+                              : 'bg-amber-50 text-amber-700'
+                          }">
+                            ${escapeHtml(task.status)}
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                    <button
+                      type="button"
+                      onclick="deleteTask('${task.id}')"
+                      class="no-print rounded-lg px-2.5 py-1 text-xs font-semibold text-rose-600 hover:bg-rose-50"
+                    >
+                      حذف
+                    </button>
+                  </div>
+                `).join('')
+              }
+            </div>
+          </div>
+        `;
+      }
+
+      panelEl.innerHTML = `
+        <!-- Folder Header -->
+        <div class="flex flex-col justify-between gap-3 border-b border-slate-100 pb-4 sm:flex-row sm:items-center">
+          <div class="flex items-start gap-3">
+            <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl ${folder.accentBg} ${folder.accentText} ring-1 ring-inset ${folder.accentRing}">
+              <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="${folder.iconPath}" />
+              </svg>
+            </div>
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="rounded-full ${folder.accentBg} ${folder.accentText} px-2.5 py-0.5 text-xs font-extrabold">
+                  مجلد ${folder.number} • ${escapeHtml(folder.badgeText)}
+                </span>
+              </div>
+              <h2 class="mt-1.5 text-lg font-extrabold text-slate-900 sm:text-xl">
+                ${escapeHtml(folder.title)}
+              </h2>
+              <p class="mt-0.5 text-xs text-slate-500 sm:text-sm">${escapeHtml(folder.shortDesc)}</p>
+            </div>
+          </div>
+        </div>
+
+        ${partnerTabsHtml}
+
+        <!-- Add Note / Entry Form -->
+        <form onsubmit="addNote(event)" class="no-print mt-5 rounded-2xl border border-slate-200/80 bg-slate-50/80 p-4">
+          <div class="mb-2.5 flex items-center justify-between">
+            <h3 class="text-xs font-extrabold text-slate-800 sm:text-sm">
+              إضافة بند أو ملاحظة جديدة إلى "${escapeHtml(folder.title)}"${folder.hasPartnerTabs ? ` — (${escapeHtml(state.activePartner)})` : ''}
+            </h3>
+          </div>
+          <div class="grid grid-cols-1 gap-2.5 sm:grid-cols-12">
+            <input
+              id="noteTitleInput"
+              type="text"
+              placeholder="عنوان مختصر للبند أو الفكرة..."
+              class="rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-indigo-500 focus:outline-none sm:col-span-8"
+            />
+            <input
+              id="noteTagInput"
+              type="text"
+              placeholder="تصنيف (مثال: مقترح، قانوني، خطة)"
+              class="rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-indigo-500 focus:outline-none sm:col-span-4"
+            />
+            <textarea
+              id="noteBodyInput"
+              rows="3"
+              placeholder="اكتب التفاصيل أو الملاحظة أو السبب بوضوح..."
+              class="rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-indigo-500 focus:outline-none sm:col-span-12"
+            ></textarea>
+          </div>
+          <div class="mt-2.5 flex justify-end">
+            <button
+              type="submit"
+              class="inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 px-4 py-2 text-xs font-bold text-white shadow-xs transition hover:bg-indigo-700 sm:text-sm"
+            >
+              <span>حفظ في المجلد</span>
+            </button>
+          </div>
+        </form>
+
+        <!-- Saved Notes / Entries List -->
+        <div class="mt-6 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-extrabold text-slate-900">
+              المحتوى والبنود المحفوظة (${filteredNotes.length})
+            </h3>
+          </div>
+
+          ${filteredNotes.length === 0
+            ? `<div class="rounded-2xl border border-dashed border-slate-300 bg-slate-50 p-6 text-center text-sm text-slate-500">
+                لا توجد بنود مسجلة هنا بعد. يمكنك إضافة أول ملاحظة أو مقترح عبر النموذج أعلاه.
+              </div>`
+            : filteredNotes.map(note => `
+              <article class="rounded-2xl border border-slate-200/90 bg-white p-4 shadow-2xs transition hover:border-slate-300">
+                <div class="flex items-start justify-between gap-3">
+                  <div>
+                    <div class="flex flex-wrap items-center gap-2">
+                      <span class="rounded-lg ${folder.accentBg} ${folder.accentText} px-2.5 py-0.5 text-xs font-bold">
+                        ${escapeHtml(note.tag)}
+                      </span>
+                      <span class="rounded-lg bg-slate-100 px-2.5 py-0.5 text-xs font-semibold text-slate-700">
+                        ${escapeHtml(note.partner)}
+                      </span>
+                      <span class="text-[11px] text-slate-400">${escapeHtml(note.createdAt)}</span>
+                    </div>
+                    <h4 class="mt-2 text-base font-extrabold text-slate-900">${escapeHtml(note.title)}</h4>
+                  </div>
+                  <button
+                    type="button"
+                    onclick="deleteNote('${note.id}')"
+                    class="no-print rounded-lg px-2.5 py-1 text-xs font-semibold text-rose-600 hover:bg-rose-50"
+                  >
+                    حذف
+                  </button>
+                </div>
+                <p class="mt-2 whitespace-pre-line text-sm leading-relaxed text-slate-700">
+                  ${escapeHtml(note.body)}
+                </p>
+              </article>
+            `).join('')
+          }
+        </div>
+
+        ${tasksSectionHtml}
+      `;
+    }
+
+    function renderAll() {
+      renderKpis();
+      renderFolderSidebar();
+      renderMainPanel();
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderAll();
+    });
+  </script>
+</body>
+</html>
